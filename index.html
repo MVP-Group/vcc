@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Corpus Compiler · Learning to Compile Video Corpora for Agentic Analysis</title>
+<meta name="description" content="Video Corpus Compiler learns how to organize video corpora and build reusable tools and strategies from how an agent answers training questions.">
+<meta name="theme-color" content="#0a0d10">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/page.css">
+<script defer src="assets/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4.6 9A8.5 8.5 0 1 1 4 15"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5ZM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M2 15h20M9 3v18"/></symbol>
+<symbol id="review" viewBox="0 0 24 24"><path d="M2 6l3 3 5-6m3 3h9M2 17l3 3 5-6m3 3h9"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-8 2-2 2a5 5 0 0 0 7 7l3-3M9 7l3-3a5 5 0 1 1 7 7l-2 2"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5q7 7 0 14M19 5q-7 7 0 14"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r=".9"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.9a1 1 0 0 1 1.5-.86L21 11.13a1 1 0 0 1 0 1.74L6.5 21A1 1 0 0 1 5 20.1Z"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14a8.5 3 0 0 0 17 0V5m-17 7a8.5 3 0 0 0 17 0"/></symbol>
+</svg>
+<header><div class="wrap head">
+<a class="brand" href="#top" aria-label="Video Corpus Compiler home"><img src="assets/mark.svg" width="39" height="39" alt="">VCC</a>
+<nav id="links" aria-label="Page sections"><a href="#problem">The task</a><a href="#method">Method</a><a href="#results">Results</a><a href="#explore">Examples</a></nav>
+<a class="paper" href="https://arxiv.org/abs/2612.06693" target="_blank" rel="noopener">Paper <svg><use href="#go"/></svg></a>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>
+<main id="main">
+<section id="top">
+<div class="wrap hero">
+<div class="intro">
+<div class="label"><i></i>Video Corpus Compiler</div>
+<h1>How do you organize<br><em>a million</em> video clips<br>for AI agents?</h1>
+<p>VCC learns to organize video collections and develop tools and strategies for accurate, efficient analysis.</p>
+<div class="actions">
+<a class="primary" href="https://arxiv.org/abs/2612.06693" target="_blank" rel="noopener">Paper <svg><use href="#go"/></svg></a>
+<a class="textlink" href="https://github.com/seongsuha/VCC" target="_blank" rel="noopener"><svg><use href="#code"/></svg>Code</a>
+<a class="textlink" href="https://huggingface.co/datasets/MVP-Group/VCI" target="_blank" rel="noopener"><svg><use href="#database"/></svg>Dataset</a>
+</div>
+</div>
+<div class="artwork"><div id="art" aria-hidden="true"></div><div id="artlabels"></div></div>
+</div>
+</section>
+<section id="film" class="wrap" aria-label="Video overview">
+<video controls playsinline preload="metadata" poster="assets/VCC_promo_cut17.jpg" aria-label="Video Corpus Compiler overview">
+ <source src="assets/VCC_promo_cut17.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+ <source src="assets/VCC_promo_cut17.webm" type='video/webm; codecs="vp9, opus"'>
+ <a href="assets/VCC_promo_cut17.mp4">Download the Video Corpus Compiler overview (MP4)</a>
+</video>
+</section>
+<section class="chapter" id="problem"><div class="wrap">
+<div class="label">01 <i></i> The task</div>
+<h2>Video Corpus Intelligence</h2>
+<p class="lede">To analyze a multimodal video corpus, an agent must combine evidence from multiple videos with information from complementary sources such as reports and statistics.</p>
+<div class="abilities">
+ <div>
+  <div class="task-art" aria-hidden="true">
+   <svg viewBox="0 0 300 115" fill="none">
+    <g opacity=".48">
+     <image href="assets/illustration/game-1.png" x="4" y="12" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+     <image href="assets/illustration/game-7.png" x="155" y="12" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+     <image href="assets/illustration/game-3.png" x="230" y="12" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+     <image href="assets/illustration/game-6.png" x="4" y="63" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+     <image href="assets/illustration/game-22.png" x="80" y="63" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+     <image href="assets/illustration/game-15.png" x="230" y="63" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <image href="assets/illustration/game-34.png" x="80" y="12" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+    <image href="assets/illustration/game-35.png" x="155" y="63" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+    <g stroke="currentColor" stroke-width="2"><rect x="77" y="9" width="71" height="46" rx="4"/><rect x="152" y="60" width="71" height="46" rx="4"/></g>
+   </svg>
+  </div>
+  <div><h3>Find</h3></div>
+ </div>
+ <div>
+  <div class="task-art" aria-hidden="true">
+   <svg viewBox="0 0 300 115" fill="none">
+    <g stroke="#7790b0" stroke-width="1.8"><path d="M83 32H105C128 32 113 83 137 83H158M83 83H105C128 83 113 32 137 32H158M83 32H158M83 83H158"/><path d="M197 32H236M197 83H236" stroke-dasharray="4 3"/></g>
+    <image href="assets/illustration/game-34.png" x="17" y="12" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+    <image href="assets/illustration/game-35.png" x="17" y="63" width="65" height="40" preserveAspectRatio="xMidYMid slice"/>
+    <g stroke="currentColor" stroke-width="1.6">
+     <rect x="14" y="9" width="71" height="46" rx="4"/><rect x="14" y="60" width="71" height="46" rx="4"/>
+     <use href="#page" x="154" y="9" width="46" height="46"/><use href="#page" x="154" y="60" width="46" height="46"/>
+     <use href="#grid" x="234" y="9" width="46" height="46"/><use href="#grid" x="234" y="60" width="46" height="46"/>
+    </g>
+   </svg>
+  </div>
+  <div><h3>Link</h3></div>
+ </div>
+ <div>
+  <div class="task-art" aria-hidden="true">
+   <svg viewBox="0 0 300 115" fill="none">
+    <g stroke="#40546d" stroke-dasharray="3 4"><path d="M16 14H284M16 45H284M16 76H284"/></g>
+    <path d="M17 97H283" stroke="#71829a"/>
+    <g fill="#50739c"><path d="M31 97V63H49V97M95 97V46H113V97M159 97V58H177V97M223 97V35H241V97"/></g>
+    <g fill="currentColor"><path d="M53 97V76H71V97M117 97V61H135V97M181 97V38H199V97M245 97V12H263V97"/></g>
+   </svg>
+  </div>
+  <div><h3>Analyze</h3></div>
+ </div>
+</div>
+<div class="vci-overview">
+ <div class="vci-intro">
+  <p>To evaluate video corpus intelligence, we introduce the <a href="https://huggingface.co/datasets/MVP-Group/VCI" target="_blank" rel="noopener">VCI benchmark</a>.</p>
+  <dl>
+   <div><dt>Analytical questions</dt><dd>2,100</dd></div>
+   <div><dt>Games</dt><dd>7,430</dd></div>
+   <div><dt>Hours of video</dt><dd>5,670</dd></div>
+  </dl>
+ </div>
+ <dl class="vci-questions" aria-label="Example questions from VCI">
+  <div>
+   <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5 5q7 7 0 14M19 5q-7 7 0 14"/></svg>Basketball</dt>
+   <dd>Across four seasons, who scored the most and put the team ahead in the fastest comeback from at least 15 points behind within one quarter?</dd>
+  </div>
+  <div>
+   <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.7 3.4-1.8 5.5H9.1l-1.8-5.5L12 7Zm0 0V3m4.7 7.4 4.5-1.3m-6.3 6.8 2.7 4M9.1 15.9l-2.7 4m.9-9.5L2.8 9.1"/></svg>Soccer</dt>
+   <dd>Considering both leagues, how did win rates compare for teams that scored first but later fell behind versus all teams that scored first?</dd>
+  </div>
+  <div>
+   <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 16h10a2 2 0 0 1 0 4H9a2.5 2.5 0 0 1-2.2-1.5L1 5M16 18v4"/><ellipse cx="16.5" cy="9.5" rx="4.5" ry="1.8"/><path d="M12 9.5v3c0 2.5 9 2.5 9 0v-3"/></svg>Hockey</dt>
+   <dd>How did the goalkeepers’ body positions differ when stopping Troy Terry’s first two career penalty shots?</dd>
+  </div>
+ </dl>
+</div>
+</div></section>
+<section id="method" class="chapter"><div class="wrap">
+<div class="label">02 <i></i> Method</div>
+<h2>Video Corpus Compiler</h2>
+<p class="lede">To solve analytical tasks across videos, an agent working with the raw corpus <strong>repeats the same searches and calculations</strong> for different questions. How can we address this?</p>
+<p class="lede">VCC learns how to organize the corpus around the analyses an agent performs.</p>
+<figure class="compare" id="concept">
+ <figcaption>
+  <h3>What move did Derrick Rose use on both of his game-winning shots against New Orleans but never in the rematch five weeks later?</h3>
+  <button class="concept-play" type="button" aria-label="Play corpus comparison" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="1"/></svg><svg aria-hidden="true"><use href="#play"/></svg></button>
+ </figcaption>
+ <div class="sides">
+ <div class="side raw">
+  <div class="side-title"><h4>Raw corpus</h4><button class="concept-play" type="button" aria-label="Play raw corpus animation" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="1"/></svg><svg aria-hidden="true"><use href="#play"/></svg></button></div>
+  <div class="raw-files">
+   <div class="media-types"><span><svg aria-hidden="true"><use href="#play"/></svg>Videos</span><span><svg aria-hidden="true"><use href="#page"/></svg>Reports</span><span><svg aria-hidden="true"><use href="#grid"/></svg>Stats</span></div>
+   <div class="mosaic" id="scattered" aria-hidden="true">
+     <span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-1.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><img src="assets/illustration/game-2.png" alt=""></span><span><img src="assets/illustration/game-3.png" alt=""></span><span><img src="assets/illustration/game-4.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-5.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><svg aria-hidden="true"><use href="#page"/></svg></span>
+     <span><img src="assets/illustration/game-6.png" alt=""></span><span><img src="assets/illustration/game-7.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><img src="assets/illustration/game-8.png" alt=""></span><span><img src="assets/illustration/game-9.png" alt=""></span><span><img src="assets/illustration/game-10.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-11.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><svg aria-hidden="true"><use href="#page"/></svg></span>
+     <span><img src="assets/illustration/game-12.png" alt=""></span><span><img src="assets/illustration/game-13.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-14.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-15.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><img src="assets/illustration/game-16.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span>
+     <span><img src="assets/illustration/game-17.png" alt=""></span><span><img src="assets/illustration/game-18.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><img src="assets/illustration/game-19.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span><span><img src="assets/illustration/game-20.png" alt=""></span><span><img src="assets/illustration/game-21.png" alt=""></span><span><img src="assets/illustration/game-22.png" alt=""></span><span><img src="assets/illustration/game-23.png" alt=""></span><span><img src="assets/illustration/game-24.png" alt=""></span><span><img src="assets/illustration/game-25.png" alt=""></span>
+     <span><img src="assets/illustration/game-26.png" alt=""></span><span><img src="assets/illustration/game-27.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-28.png" alt=""></span><span><img src="assets/illustration/game-29.png" alt=""></span><span><img src="assets/illustration/game-30.png" alt=""></span><span><svg aria-hidden="true"><use href="#page"/></svg></span><span><img src="assets/illustration/game-31.png" alt=""></span><span><img src="assets/illustration/game-32.png" alt=""></span><span><img src="assets/illustration/game-33.png" alt=""></span><span><svg aria-hidden="true"><use href="#grid"/></svg></span>
+   </div>
+  </div>
+  <ol class="route-steps">
+    <li><button type="button">Search all videos for Rose vs. New Orleans.</button></li>
+    <li><button type="button">Identify his game-winning shots in each game.</button></li>
+    <li><button type="button">Locate the rematch five weeks later.</button></li>
+    <li><button type="button">Compare the moves in the winning shots and the rematch.</button></li>
+  </ol>
+  <div class="outcome">Answer <strong><svg role="img" aria-label="Incorrect"><use href="#cross"/></svg>Fadeaway</strong></div>
+  <div class="figure-score" role="group" aria-label="Basketball test averages">
+   <span><b>45%</b> QA accuracy</span><span><b>465K</b> tokens per question</span>
+  </div>
+ </div>
+ <div class="side compiled">
+  <div class="side-title"><h4>Compiled corpus</h4><button class="concept-play" type="button" aria-label="Play compiled corpus animation" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="1"/></svg><svg aria-hidden="true"><use href="#play"/></svg></button></div>
+  <table class="play-index" aria-label="Winning shots and linked plays by player, opponent and week">
+   <colgroup><col class="player-col"><col class="field-col"></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
+   <thead>
+    <tr><th colspan="2" class="axes">Player<span class="opponent"> <span> / </span> Opponent</span></th><th scope="colgroup" colspan="3">New Orleans</th><th scope="colgroup" colspan="3">Chicago</th></tr>
+    <tr><th colspan="2" class="week-axis">Week</th><th scope="col"><span>Week </span>1</th><th scope="col"><span>Week </span>2</th><th scope="col"><span>Week </span>n</th><th scope="col"><span>Week </span>1</th><th scope="col"><span>Week </span>2</th><th scope="col"><span>Week </span>n</th></tr>
+   </thead>
+   <tbody>
+    <tr class="wins"><th rowspan="2" scope="rowgroup">Derrick<br>Rose</th><th scope="row">Winning<br>shot</th><td><svg role="img" aria-label="Yes"><use href="#mark"/></svg></td><td><svg role="img" aria-label="Yes"><use href="#mark"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td></tr>
+    <tr class="plays"><th scope="row">Plays &amp;<br>records</th><td><span><img src="assets/illustration/game-34.png" alt=""></span></td><td><span><img src="assets/illustration/game-35.png" alt=""></span></td><td><span><img src="assets/illustration/game-36.png" alt=""></span></td><td><span><img src="assets/illustration/game-37.png" alt=""></span></td><td><span><img src="assets/illustration/game-38.png" alt=""></span></td><td><span><img src="assets/illustration/game-39.png" alt=""></span></td></tr>
+   </tbody>
+   <tbody>
+    <tr class="wins"><th rowspan="2" scope="rowgroup">Alex<br>Len</th><th scope="row">Winning<br>shot</th><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="Yes"><use href="#mark"/></svg></td></tr>
+    <tr class="plays"><th scope="row">Plays &amp;<br>records</th><td><span><img src="assets/illustration/game-40.png" alt=""></span></td><td><span><img src="assets/illustration/game-41.png" alt=""></span></td><td><span><img src="assets/illustration/game-42.png" alt=""></span></td><td><span><img src="assets/illustration/game-43.png" alt=""></span></td><td><span><img src="assets/illustration/game-44.png" alt=""></span></td><td><span><img src="assets/illustration/game-45.png" alt=""></span></td></tr>
+   </tbody>
+   <tbody>
+    <tr class="wins"><th rowspan="2" scope="rowgroup">Naz<br>Reid</th><th scope="row">Winning<br>shot</th><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="Yes"><use href="#mark"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td><td><svg role="img" aria-label="No"><use href="#cross"/></svg></td></tr>
+    <tr class="plays"><th scope="row">Plays &amp;<br>records</th><td><span><img src="assets/illustration/game-46.png" alt=""></span></td><td><span><img src="assets/illustration/game-47.png" alt=""></span></td><td><span><img src="assets/illustration/game-48.png" alt=""></span></td><td><span><img src="assets/illustration/game-49.png" alt=""></span></td><td><span><img src="assets/illustration/game-50.png" alt=""></span></td><td><span><img src="assets/illustration/game-51.png" alt=""></span></td></tr>
+   </tbody>
+  </table>
+  <ol class="route-steps">
+    <li><button type="button">Select Rose’s games directly from the organized records.</button></li>
+    <li><button type="button">Find the move in the linked plays.</button></li>
+  </ol>
+  <div class="outcome">Answer <strong><svg role="img" aria-label="Correct"><use href="#mark"/></svg>Spin move</strong></div>
+  <div class="figure-score" role="group" aria-label="Basketball test averages">
+   <span><b>79%</b> QA accuracy</span><span><b>235K</b> tokens per question</span>
+  </div>
+ </div>
+ </div>
+</figure>
+<div class="learning-heading">
+ <h3>How VCC learns to compile a corpus</h3>
+ <p class="lede">An analysis agent answers training questions on the raw corpus. A separate coding agent uses those answers and execution traces to improve the corpus. The analysis agent’s model stays fixed.</p>
+</div>
+<div class="stage" id="compiler">
+ <div class="pipeline">
+  <div class="sources">
+   <div><div class="file-stack" aria-hidden="true"><svg><use href="#page"/></svg><svg><use href="#grid"/></svg><svg><use href="#play"/></svg></div>Raw corpus</div>
+   <div><svg class="analyst" viewBox="0 0 66 44" aria-hidden="true"><path d="M28 11V6" fill="none"/><circle cx="28" cy="4.5" r="2"/><path d="M6 21v7M50 21v3" fill="none"/><rect x="9" y="11" width="38" height="26" rx="8"/><circle cx="21" cy="23" r="2.7"/><circle cx="35" cy="23" r="2.7"/><circle cx="48" cy="30" r="8"/><path d="m54 36 7 7" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>Analysis agent</div>
+   <div><svg viewBox="0 0 68 54" aria-hidden="true"><rect x="17" y="1" width="50" height="38" rx="5"/><rect x="9" y="8" width="50" height="38" rx="5"/><rect x="1" y="15" width="50" height="38" rx="5"/><path d="M22 31a5 5 0 1 1 7 4l-3 2v2m0 4v2"/></svg>Training questions</div>
+  </div>
+  <svg class="feed" aria-hidden="true"><use href="#next"/></svg>
+  <div class="cycle">
+   <svg viewBox="0 0 500 424" class="loop" aria-hidden="true">
+    <defs>
+     <marker id="arrow7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8eb3de"/></marker>
+     <g id="version"><path d="M-12 -16H4L12 -8V16H-12ZM4 -16V-8H12M-6 -2H6M-6 4H6M-6 10H2" stroke-linejoin="round"/></g>
+    </defs>
+    <g fill="none" stroke="#6084b0" stroke-width="1.8" marker-end="url(#arrow7)">
+     <path id="arc1" d="M102.62 174.8 A152 152 0 0 1 168 84.04" />
+     <path id="arc2" d="M332 84.04 A152 152 0 0 1 397.38 174.8" />
+     <path id="arc3" d="M397.38 249.2 A152 152 0 0 1 102.62 249.2" />
+    </g>
+    <g class="flow" fill="none" stroke="#b6d5ff" stroke-width="3.3"><use href="#arc1"/><use href="#arc2"/><use href="#arc3"/></g>
+    <g class="versions" stroke="#8eafda" stroke-width="1.8" fill="#172334">
+     <path d="M250 154V168L218 194M250 168L288 194M288 230V244L250 268M288 244L326 268" fill="none"/>
+     <use href="#version" x="250" y="136"/>
+     <use href="#version" x="218" y="212" class="ghost"/>
+     <use href="#version" x="288" y="212" class="revision"/>
+     <use href="#version" x="326" y="286" class="ghost"/>
+     <circle cx="250" cy="286" r="23" stroke="#85dda9" fill="#163429"/>
+     <path d="M239 286l8 8 15-17" stroke="#85dda9" stroke-linecap="round" stroke-width="3" fill="none"/>
+    </g>
+   </svg>
+   <button class="phase propose"><strong>Propose</strong><span>Coding agent</span></button>
+   <button class="phase evaluate"><strong>Evaluate</strong><span>Analysis agent</span></button>
+   <button class="phase retain"><strong>Retain</strong></button>
+   <span class="annotation a1">New version</span><span class="annotation a2">Accuracy &amp; cost</span><span class="annotation a3">Answers &amp; execution traces</span>
+  </div>
+  <svg class="feed" aria-hidden="true"><use href="#next"/></svg>
+  <div class="product">
+   <h3>Compiled corpus</h3>
+   <div class="components">
+    <div id="representation"><svg><use href="#layers"/></svg><strong>Representation</strong><span>How evidence is stored and linked</span></div>
+    <div id="tools"><svg><use href="#code"/></svg><strong>Tools</strong><span>Programs to search and compute</span></div>
+    <div id="strategies"><svg><use href="#review"/></svg><strong>Strategies</strong><span>Guidance for planning and checking answers</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="method-note"><div id="method-controls"></div><p id="instruction"></p></div>
+</div>
+</div></section>
+<section id="learning" class="chapter"><div class="wrap">
+<div class="label">03 <i></i> Compilation in practice</div>
+<h2>What does VCC learn?</h2>
+<div class="training" id="training">
+ <div class="graph">
+  <div class="graph-heading">
+   <div class="readings">
+    <div><span><i></i>Accuracy</span><output id="accuracy"></output></div>
+    <div><span><i></i>Turns per question</span><output id="turns"></output></div>
+   </div>
+   <div id="learning-controls"></div>
+  </div>
+  <div id="curve"></div>
+  <div class="curve-key"><span>Select an iteration</span></div>
+ </div>
+ <div class="experiment"><div class="micro" id="round-label"></div><h3 id="innovation"></h3><p id="effect"></p><div id="evidence"></div></div>
+</div>
+</div></section>
+
+<section id="results" class="chapter"><div class="wrap">
+<div class="label">04 <i></i> Results</div>
+<h2>More accurate analysis with less computation</h2>
+<p class="lede">We test the Qwen3.6 analysis agent on unseen VCI questions.</p>
+<div class="chartbar">
+ <div class="legend"><span>Raw corpus</span><span>Compiled corpus</span></div>
+</div>
+<div class="charts" id="main-charts" aria-live="polite" aria-atomic="true"></div>
+</div></section>
+<section id="transfer" class="chapter"><div class="wrap">
+<div class="label">05 <i></i> Generalization</div>
+<h2>How far does compilation transfer?</h2>
+<div class="routes">
+ <div class="start"><div id="transfer-art" aria-hidden="true"></div><h3>Basketball</h3><p>Compiled for Qwen3.6</p></div>
+ <svg viewBox="0 0 120 396" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#41546c" stroke-width="1.4"><path id="forkA" d="M0 198H12C71 198 42 66 103 66H118"/><path id="forkB" d="M0 198H118"/><path id="forkC" d="M0 198H12C71 198 42 330 103 330H118"/></g><g fill="none" stroke="#9dbeea" stroke-width="2.4"><use href="#forkA"/><use href="#forkB"/><use href="#forkC"/></g></svg>
+ <div id="transfers"></div>
+</div>
+</div></section>
+<section id="explore" class="chapter"><div class="wrap">
+<div class="label">06 <i></i> Examples</div>
+<h2>How compilation changes the agent’s work</h2>
+<p class="lede">Select a tile to see what the agent did and found.</p>
+<div class="trace">
+ <iframe title="Interactive comparison of raw and compiled runs" src="assets/trace/index.html" id="examples" loading="lazy"></iframe>
+</div>
+</div></section>
+<section id="meaning" class="chapter"><div class="wrap">
+<div class="label">07 <i></i> What this means</div>
+<h2>Let the analysis shape the corpus.</h2>
+<p class="lede">VCC learns how to organize a video corpus by observing how an agent analyzes it.<br>The learned representations, tools, and strategies can transfer to new corpora and other agents.</p>
+</div></section>
+<section id="about" class="chapter"><div class="wrap">
+<div class="label">08 <i></i> Paper &amp; resources</div>
+<div class="credits"><div class="byline"><h2>Learning to Compile Video Corpora for Agentic Analysis</h2>
+<p class="people">Seongsu Ha <span>·</span> Baiqi Li <span>·</span> Gedas Bertasius</p>
+<a class="mvp" href="https://www.gedasbertasius.com/group" target="_blank" rel="noopener">
+ <img src="assets/unc-mvp.jpg" alt="" width="68" height="68" loading="lazy">
+ <span>Multimodal Video Perception Group<small>University of North Carolina at Chapel Hill</small></span>
+</a>
+</div>
+<div class="resource-links">
+<a href="https://arxiv.org/abs/2612.06693" target="_blank" rel="noopener">Paper <svg><use href="#go"/></svg></a>
+<a href="https://github.com/seongsuha/VCC" target="_blank" rel="noopener">Code <svg><use href="#go"/></svg></a>
+<a href="https://huggingface.co/datasets/MVP-Group/VCI" target="_blank" rel="noopener">Dataset <svg><use href="#go"/></svg></a>
+<a href="vcc_qualitative_results.html" target="_blank" rel="noopener">Supplementary <svg><use href="#go"/></svg></a>
+<button id="copy" type="button"><span aria-live="polite">Copy BibTeX</span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="7" y="7" width="12" height="13" rx="2"/><path d="M14 4V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg></button>
+</div></div>
+<footer><a class="brand" href="#top"><img src="assets/mark.svg" width="30" height="30" alt=""> VCC</a><a href="#top">Back to top ↑</a></footer>
+</div></section>
+</main>
+</body>
+</html>
